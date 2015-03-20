@@ -1,6 +1,3 @@
-Getting Started
-===============
-
 ## Installing Sapphire
 We’re going to make a quick application to get up and running with Sapphire. Create a project directory to work in then execute the following commands at a command prompt within that directory.
 
