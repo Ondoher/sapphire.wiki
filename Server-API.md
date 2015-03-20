@@ -80,9 +80,9 @@ This is the constructor for the application object. It is automatically called w
 initialize : function(ns)
 ```
 
-| Parameters |     																		 |
-| ---------- | --------------------------------------- |
-| ns  			 | namespace for the application variables |
+| Parameters |     |
+| ---------- | --- |
+| *ns* | Namespace for the application variables |
 
 ---
 
@@ -93,9 +93,9 @@ Call this method to add a state class to the body tag of the HTML file. States a
 addState : function(state)
 ```
 
-| Parameters |									 |
-| ---------- | ----------------- |
-| state 		 | name of the state |
+| Parameters |     |
+| ---------- | --- |
+| *state* | Name of the state |
 
 ---
 
@@ -107,10 +107,10 @@ Call this function to add a variable to the application. Variables will be added
 addVariable : function(name, value)
 ```
 
-| Parameters |									 |
-| ---------- | ----------------- |
-| name 		 | name of the variable |
-| value 		 | The value of the variable. This should be the native type, not a JSON string. |
+| Parameters |     |
+| ---------- | --- |
+| *name* | Name of the variable |
+| *value* | Value of the variable – this should be the native type, not a JSON string |
 
 ---
 
@@ -122,10 +122,10 @@ Call this method to add a URL to the list of managed URLs. URLs will be availabl
 addUrl : function(name, value)
 ```
 
-| Parameters |									 |
-| ---------- | ----------------- |
-| name 		 | name of the url |
-| value 		 | actual URL itself |
+| Parameters |     |
+| ---------- | --- |
+| *name* | Name of the url |
+| *value* | Actual URL itself |
 
 ---
 
@@ -137,10 +137,10 @@ Call this method to add a configuration variable. Configuration variables will a
 addConfig : function(name, value)
 ```
 
-| Parameters |									 |
-| ---------- | ----------------- |
-| name 		 | name of the variable |
-| value 		 | value of the variable |
+| Parameters |     |
+| ---------- | --- |
+| *name* | Name of the variable |
+| *value* | Value of the variable |
 
 ---
 
@@ -152,9 +152,9 @@ Call this method to set the body file for the application. The body defines the 
 setBody : function(file)
 ```
 
-| Parameters |									 |
-| ---------- | ----------------- |
-| file 		 | path to the file, relative to the root of the application |
+| Parameters |     |
+| ---------- | --- |
+| *file* | Path to the file – relative to the root of the application |
 
 ---
 
@@ -166,9 +166,9 @@ Call this method to add templates to the HTML file. The HTML file specified will
 addTemplates : function(file)
 ```
 
-| Parameters |									 |
-| ---------- | ----------------- |
-| file 		 | path to the file, relative to the root of the application |
+| Parameters |     |
+| ---------- | --- |
+| *file* | Path to the file – relative to the root of the application |
 
 ---
 
@@ -180,10 +180,10 @@ Call this method to add a file replacement. In addition to the curly braced keyw
 addFileReplacement : function(name, file)
 ```
 
-| Parameters |									 |
-| ---------- | ----------------- |
-| name 		 | name of the replacement |
-| file 		 | path to the file, relative to the root of the application |
+| Parameters |     |
+| ---------- | --- |
+| *name* | Name of the replacement |
+| *file* | Path to the file – relative to the root of the application |
 
 ---
 
@@ -195,10 +195,10 @@ Call this method to add a string replacement. In addition to the curly braced ke
 addStringReplacement : function(name, value)
 ```
 
-| Parameters |									 |
-| ---------- | ----------------- |
-| name 		 	 | name of the replacement |
-| value 		 | replacement string |
+| Parameters |     |
+| ---------- | --- |
+| *name* | Name of the replacement |
+| *value* | Replacement string |
 
 ---
 
@@ -210,10 +210,10 @@ Call this method to add JavaScript files to the application.
 addJS : function(files, dontBust)
 ```
 
-| Parameters |									 |
-| ---------- | ----------------- |
-| files 		 	 | The array of JavaScript files. These should be relative to either the apps root, or /public for global files. |
-| dontBust 		 | Set this value to true if the files should not be cache busted. Usually JavaScript files are cached busted. When the file is cache busted, the md5 hash of the contents will be added to the filename to force the file to be retrieved from the server whenever it has changed. |
+| Parameters |     |
+| ---------- | --- |
+| *files* | Array of JavaScript files – these should be relative to either the apps root, or /public for global files. |
+| *dontBust* | Set this value to true if the files should not be cache busted. Usually JavaScript files are cached busted. When the file is cache busted, the md5 hash of the contents will be added to the filename to force the file to be retrieved from the server whenever it has changed. |
 
 ---
 
@@ -225,10 +225,10 @@ Call this method to add CSS files to the application.
 addCSS : function(files, dontBust)
 ```
 
-| Parameters |									 |
-| ---------- | ----------------- |
-| files 		 	 | The array of CSS files. These should be relative to either the apps root, or /public for global files. |
-| dontBust 		 | Set this value to true if the files should not be cache busted. Usually CSS files are cached busted. When the file is cache busted, the md5 hash of the contents will be added to the filename to force the file to be retrieved from the server whenever it has changed. |
+| Parameters |     |
+| ---------- | --- |
+| *files* | The array of CSS files. These should be relative to either the apps root, or /public for global files. |
+| *dontBust* | Set this value to true if the files should not be cache busted. Usually CSS files are cached busted. When the file is cache busted, the md5 hash of the contents will be added to the filename to force the file to be retrieved from the server whenever it has changed. |
 
 ---
 
@@ -240,19 +240,19 @@ Call this method to add a page to the application. Pages will be loaded on deman
 addPage : function(spec)
 ```
 
-| Parameters |									 |
-| ---------- | ----------------- |
-| spec 			 | Specification for the page |
+| Parameters |     |
+| ---------- | --- |
+| *spec* | Specification for the page |
 
 The spec is an object with a number of fields specifying the details for this page.
 
 | Fields |     |
 | ------ | --- |
-| name   | Name of the page as it will be referenced in the client |
-| url 	 | Path to the page template file, an HTML file |
-| javascript | Array of JavaScript files that will be loaded the first time a page is shown |
-| css | Array of css files that will be loaded the first time a page is shown |
-| dontPrune | Set this to true if the page should not be pruned. When a page is not pruned it will remain in the DOM even when it is not shown |
+| *name* | Name of the page as it will be referenced in the client |
+| *url* | Path to the page template file, an HTML file |
+| *javascript* | Array of JavaScript files that will be loaded the first time a page is shown |
+| *css* | Array of css files that will be loaded the first time a page is shown |
+| *dontPrune* | Set this to true if the page should not be pruned. When a page is not pruned it will remain in the DOM even when it is not shown |
 
 ---
 
@@ -264,18 +264,18 @@ Call this method to add a dialog to the application. Dialogs are conceptually ve
 addDialog : function(spec)
 ```
 
-| Parameters |									 |
-| ---------- | ----------------- |
-| spec 			 | Specification for the page |
+| Parameters |     |
+| ---------- | --- |
+| *spec* 			 | Specification for the page |
 
 The *spec* is an object with a number of fields specifying the details for this dialog.
 
 | Fields |     |
 | ------ | --- |
-| name   | Name of the dialog as it will be referenced in the client |
-| url 	 | Path to the dialog template file, an HTML file |
-| javascript | Array of JavaScript files that will be loaded the first time a dialog is shown
-| css | Array of css files that will be loaded the first time a dialog is shown |
+| *name* | Name of the dialog as it will be referenced in the client |
+| *url* | Path to the dialog template file, an HTML file |
+| *javascript* | Array of JavaScript files that will be loaded the first time a dialog is shown
+| *css* | Array of css files that will be loaded the first time a dialog is shown |
 
 ---
 
@@ -287,19 +287,19 @@ Call this method to add a loadable panel to the application. Panels are sub-part
 addPanel : function(setName, spec)
 ```
 
-| Parameters |									 |
-| ---------- | ----------------- |
-| setName		 | Name of a panel set where this panel will be used, must be a valid JavaScript identifier
-| spec 			 | Specification for the page |
+| Parameters |     |
+| ---------- | --- |
+| *setName* | Name of a panel set where this panel will be used, must be a valid JavaScript identifier
+| *spec* | Specification for the page |
 
 The *spec* is an object with a number of fields specifying the details for this panel.
 
 | Fields |     |
 | ------ | --- |
-| name   | Name of the panel as it will be referenced in the client |
-| url 	 | Path to the panel template file, an HTML file |
-| javascript | Array of JavaScript files that will be loaded the first time a panel is shown
-| css | Array of css files that will be loaded the first time a panel is shown |
+| *name* | Name of the panel as it will be referenced in the client |
+| *url* | Path to the panel template file, an HTML file |
+| *javascript* | Array of JavaScript files that will be loaded the first time a panel is shown
+| *css* | Array of css files that will be loaded the first time a panel is shown |
 
 ---
 
@@ -311,9 +311,9 @@ Call this method to set the title for the HTML document.
 setTitle : function(title)
 ```
 
-| Parameters |									 |
-| ---------- | ----------------- |
-| title 		 | Title for the given page |
+| Parameters |     |
+| ---------- | --- |
+| *title* | Title for the given page |
 
 ---
 
@@ -325,10 +325,10 @@ Call this method to add metadata tags to the output HTML.
 addMetadata : function(name, content)
 ```
 
-| Parameters |									 |
-| ---------- | ----------------- |
-| name 		 | name of the metadata |
-| content  | content of the metadata |
+| Parameters |     |
+| ---------- | --- |
+| *name* | name of the metadata |
+| *content* | content of the metadata |
 
 ---
 
@@ -340,9 +340,9 @@ Call this method to set a favicon metadata tag to the HTML.
 setFavicon : function(url)
 ```
 
-| Parameters |									 |
-| ---------- | ----------------- |
-| url 		 | url of the favicon |
+| Parameters |     |
+| ---------- | --- |
+| *url* | url of the favicon |
 
 ---
 
@@ -354,9 +354,9 @@ Call this method to get the HTML for the application. Because this process may h
 getHTML : function(callback)
 ```
 
-| Parameters |									 |
-| ---------- | ----------------- |
-| callback 		 | function to call with the resulting HTML |
+| Parameters |     |
+| ---------- | --- |
+| *callback* | function to call with the resulting HTML |
 
 ---
 
@@ -436,10 +436,10 @@ The path should be absolute rooted off the app directory, e.g.
 var admin = new Feature(app, '/horizon/features/pages/admin/');
 ```
 
-| Parameters |									 |
-| ---------- | ----------------- |
-| app        | Application object that this feature is a subset of |
-| path       | Path to the feature root |
+| Parameters |     |
+| ---------- | --- |
+| *app* | Application object that this feature is a subset of |
+| *path* | Path to the feature root |
 
 ---
 
@@ -532,8 +532,8 @@ Sapphire applications are written with a standard response format in mind. Respo
 
 | Repsonse |     |
 | -------- | --- |
-| success  | Will be true or false if the function succeeded. Results that return an empty set should be considered successful. Only problems with the request like missing data, or database errors, should be considered failures |
-| result   | This is the result of the service call. It can be any data type |
+| *success* | Will be true or false if the function succeeded. Results that return an empty set should be considered successful. Only problems with the request like missing data, or database errors, should be considered failures |
+| *result* | This is the result of the service call. It can be any data type |
 
 In addition to these two standard members, others can be added to the top level of the response. These can be intercepted in the client to look for global level changes, like the user identity changing.
 
