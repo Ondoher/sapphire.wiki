@@ -1,1 +1,3 @@
-Welcome to the sapphire wiki!
+This serves as a reference to the Sapphire framework.
+
+[Getting Started](sapphire/wiki/Getting-Started)
