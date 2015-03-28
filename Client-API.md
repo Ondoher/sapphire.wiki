@@ -137,7 +137,7 @@ Some of its primary functions are the management of pages, dialogs and panels.
 | *ready*      | This is fired when the start events have all finished. This is the signal that everything is ready to go, and pages can now be displayed, and normal operation can proceed. |
 
 | Hot Loading Flow | There are two key stages of hot loading, the load itself and the showing of the page, dialog or panel that was hot loaded. The following events are fired during hot loading. |
-|: --- |:--- |
+|:--- |:--- |
 | *load* | This is fired when all the resources for a hot-loaded object have been loaded, this includes the HTML, the CSS and the JavaScript. The HTML for the page is in the DOM when this event is fired. |
 | *show* | This is fired every time the hot-loaded object is displayed using an application `showXXX` method. |
 | *firstShow* | This is only fired the first time the object is shown. |
@@ -428,6 +428,7 @@ There is only one instance of this class, `SAPPHIRE.history`. It has no callable
 
 There are two kinds of services, socket based, and AJAX based. The service handler classes are written as mixins, so the application can create its own services object that includes the desired functionality. The general rule is that there is only a single service instance, which can be hooked by anybody who wants to examine the service result for global changes. For example, we have the following code from a model object that looks for any changes in the login state, and fires an event if found.
 
+```javascript
 HORIZON.service.listen('ajaxResponse', this.onServiceResponse.bind(this));
 
 ...
@@ -441,9 +442,11 @@ onServiceResponse : function(response)
 		this.fire('identityChange', response.identity);
 	}
 }
+```
 
 The following example shows how to integrate this mixin class with an application defined service class. Notice that the service class must extend the Eventer class, as the AjaxService class fires events.
 
+```javascript
 Package('Horizon', {
 	Service : new Class({
 		Extends : Sapphire.Eventer,
@@ -457,6 +460,7 @@ Package('Horizon', {
 });
 
 HORIZON.service = new Horizon.Service();
+```
 
 ---
 
