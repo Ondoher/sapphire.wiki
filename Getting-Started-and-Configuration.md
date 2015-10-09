@@ -58,6 +58,29 @@ node server
 Now the server is running and can be reached at [localhost:8080](http://localhost:8080).
 
 ## Using the Command Line Tool
+In the installation walk through above Sapphire was installed using the -g flag. When this flag is used, the command line interface of sapphire is installed. Use the CLI to create boilerplate for various features of the framework. 
+
+The command line syntax is as follows
+```
+sapphire [install] | [app] <app> | [page|dialog|feature] <app> <name> | [vc] <app> <name> (<path>)
+```
+
+This first parameter is the command. The following commands are supported:
+
+* ```install``` creates an installation of sapphire in the current directory. This will create the server.js file. 
+* ```app``` creates a new application. This will create the basic file structure for the application. This application can be run immediately, although it is not very interesting. It also creates a batch or bash file to setup default values for ```node_env``` and ```node-config``` based on the current directory. 
+* ```page``` creates a new page in the specified application.
+* ```dialog``` creates a new dialog in the specified application
+* ```window``` creates a new window in the specified application
+* ```feature``` creates a new feature in the specified application
+* ```vc``` creates a new empty view and controller, can specify the path to the assets folder
+
+These features are explained [here](Architecture#terminology).
+
+The following describe the various parameters used in these commands
+* ```app``` the name of the application
+* ```name``` the name of the page/dialog/feature/vc
+* ```path``` used for vc to set the parent path of the assets folder. This is useful when using the site feature which is explained later.
 
 ## Configuration Files
 There are a number of configuration parameters that can be used with Sapphire right out of the box. These are specified in configuration files, which are JavaScript files that export an object containing these parameters. When processed, these configuration parameters can be accessed in the global variable CONFIG.
