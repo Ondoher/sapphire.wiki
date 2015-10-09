@@ -13,9 +13,9 @@ This serves as a reference to the Sapphire framework.
 		* [Separate Layout, Presentation and Code](Architecture#separate-layout-presentation-and-code)
 		* [Model/View/Controller](Architecture#modelviewcontroller)
 * **[Getting Started](Getting-Started-and-Configuration)**
-	* [Install Sapphire](Getting-Started#installing-sapphire)
-	* [Using the Command Line Tool](Getting-Started#using-the-command-line-tool)
-	* [Configuration Files](Getting-Started#configuration-files)
+	* [Install Sapphire](Getting-Started-and-Configuration#installing-sapphire)
+	* [Using the Command Line Tool](Getting-Started-and-Configuration#using-the-command-line-tool)
+	* [Configuration Files](Getting-Started-and-Configuration#configuration-files)
 * **[Server API](Server-API)**
 	* [Introduction](Server-API#introduction)
 	* [Routing](Server-API#routing)
