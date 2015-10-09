@@ -58,3 +58,58 @@ node server
 Now the server is running and can be reached at [localhost:8080](http://localhost:8080).
 
 ## Using the Command Line Tool
+
+## Configuration Files
+There are a number of configuration parameters that can be used with Sapphire right out of the box. These are specified in configuration files, which are JavaScript files that export an object containing these parameters. When processed, these configuration parameters can be accessed in the global variable CONFIG.
+
+Sapphire uses two environment variables to find the configuration files. 
+
+* ```node_config``` this specifies the base directory where the config.js file can be found. When a new application is created using the sapphire CLI, a default config file will be created.
+* ```node_env``` this specifies the name of an environment sapphire has been deployed on. Typical values would be ```dev```, ```qa``` or ```prod```. The value of this variable will be used to construct the name of a configuration file that can override default values in config.js. The override file must be named ```config.<env>.js```. This override is implemented in the default config.js file that is created when the application is created using the Sapphire CLI.
+
+The following are the configuration variables that can be set.
+
+* ```port``` This is the port the server will run on. The default is ```8080```.
+* ```server``` This is the full domain name that Sapphire will use to recognize itself. The default is ```localhost```
+* ```baseUrl``` This is the baseUrl for the server. This value will be passed to the client application within the application's namespace. The default value is ```'http://localhost:8080/'```
+* ```basePath``` This is the file system directory for the Sapphire installation. The default value is ```process.cwd()```
+* ```sessionStore``` This is the type of storage for session information. This must be one of ```memcacheStore```, ```redisStore``` or ```cookieStore```.
+* ```sapphireEncryptKey``` This is the key that will be used to encrypt sessions that are stored in cookies. There is a default value, but it should always be overridden.
+* ```sapphireEncryptCipher``` This specifies a symmetric key cipher that will be used to encrypt cookie sessions. This must be a value supported by crypto.js. The default value is ```'aes-256-cbc'```
+* ```mcServer``` If a memcache session store is used for sessions, then this specifies the memcache server. The default is ```'localhost:11211'```
+* ```mcOptions``` This value is passed to the `memcached` module when creating the memcache client. The default value is ```{}```
+* ```defaultApp``` if set, this is the name of an application that will be used, if no application is given on the url request.
+* ```useCompression``` If true, then all responses will be gzipped. Default is ```false```.
+* ```builderCache```: If true, then all files that are read when building an application will be cached in memory. This should be set to false when developing an application so that files that may be changed are not cached.
+* ```minify``` If true, then javascript and css files are combined and minified before being delivered to the client.
+* ```https``` Sapphire also supports deployment as an https server. To do so, use this configuration key, which will be an object with these two fields:
+ * ```key```
+ * ```cert```
+
+This is an example of using this field:
+```js
+	https: {
+		key : fs.readFileSync('./apps/sparcade/sapphire-config/certs/dev/key.pem', {encoding: 'utf-8'}),
+		cert : fs.readFileSync('./apps/sparcade/sapphire-config/certs/dev/certificate.pem', {encoding: 'utf-8'}),
+	}
+
+```
+
+In addition to these configuration parameters, any other values that an application wants to use can be added to a configuration file. These variables will then follow the same env rules as the system variables and will be available in the global variable CONFIG
+
+Here is an example config file:
+
+```js
+fs = require('fs');
+
+module.exports = {
+	useCompression: false,
+	builderCache: false,
+	minify : false,
+	https: {
+		key : fs.readFileSync('./apps/sparcade/sapphire-config/certs/dev/key.pem', {encoding: 'utf-8'}),
+		cert : fs.readFileSync('./apps/sparcade/sapphire-config/certs/dev/certificate.pem', {encoding: 'utf-8'}),
+	}
+};
+
+```
