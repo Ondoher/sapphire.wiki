@@ -1,5 +1,5 @@
 ## Configuration Files
-There are a number of configuration parameters that can be used with Sapphire right out of the box. These are specified in js files that export an object containing these parameters. When processed, these configuration parameters can be accessed in the global variable CONFIG.
+There are a number of configuration parameters that can be used with Sapphire right out of the box. These are specified in configuration files, which are JavaScript files that export an object containing these parameters. When processed, these configuration parameters can be accessed in the global variable CONFIG.
 
 Sapphire uses two environment variables to find the configuration files. 
 
