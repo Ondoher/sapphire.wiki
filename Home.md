@@ -1,41 +1,38 @@
-This serves as a reference to the Sapphire framework.
+Sapphire
+========
 
-### Index
+Sapphire is a node.js application framework, specifically designed for the creation of Single Page Applications (SPA). These applications have a number of special considerations over more traditional web applications, for example, hot loading of parts of the application when they are needed, construction of the application from multiple sources, AJAX service functions to perform backend actions and retrieve updated data, and a front end API that ties it all together.
 
-* **[Architecture](Architecture)**
-	* [Introduction](Architecture#introduction)
-		* [Goals](Architecture#goals)
-	* [Third Party Libraries](Architecture#third-party-libraries)
-		* [Mootools](Architecture#mootools)
-		* [Q](Architecture#q)
-	* [Structure of an Application](Architecture#structure-of-an-application)
-	* [Philosophy](Architecture#philosophy)
-		* [Separate Layout, Presentation and Code](Architecture#separate-layout-presentation-and-code)
-		* [Model/View/Controller](Architecture#modelviewcontroller)
-* **[Getting Started](Getting-Started-and-Configuration)**
-	* [Install Sapphire](Getting-Started-and-Configuration#installing-sapphire)
-	* [Using the Command Line Tool](Getting-Started-and-Configuration#using-the-command-line-tool)
-	* [Configuration Files](Getting-Started-and-Configuration#configuration-files)
-* **[Server API](Server-API)**
-	* [Introduction](Server-API#introduction)
-	* [Routing](Server-API#routing)
-		* [Application Routing](Server-API#application-routing)
-		* [Static File Routing](Server-API#static-file-routing)
-		* [Services Routing](Server-API#service-routing)
-	* [Application Class](Server-API#application-class)
-	* [Example](Server-API#example)
-	* [Feature Class](Server-API#feature-class)
-		* [Example](Server-API#example-1)
-	* [Services](Server-API#services)
-		* [Standard Responses](Server-API#standard-responses)
-	* [Directory Organizaiton](Server-API#directory-organization)
-* **[Client API](Client-API)**
-	* [Packages](Client-API#packages)
-	* [Global Variables](Client-API#global-variables)
-	* [`Sapphire.Eventer` Class](Client-API#sapphireeventer-class)
-	* [`Sapphire.Application` Class](Client-API#sapphireapplication-class)
-	* [`Sapphire.Templates` Class](Client-API#sapphiretemplates-class)
-	* [`Sapphire.History` Class](Client-API#sapphirehistory-class)
-	* [`Sapphire.Service.AjaxService` Class](Client-API#sapphireservicesajaxservice-class)
-	* [`Sapphire.Services.SocketService` Class](Client-API#sapphireservicessocketservice-class)
-	* [Translation](Client-API#translation)
+For full documentation of Sapphire, check out the [Sapphire Site](http://sapphire.uber-geek.com/docs).
+
+Quick Install Guide
+-------------------
+
+**Install**
+```bash
+npm install -g sapphire-express
+cd project
+sapphire install
+npm install
+```
+
+**Creating a project**
+```bash
+sapphire app test
+```
+
+**Run**
+```bash
+here #windows
+. here #osx or linux
+node server
+```
+
+What's going on here?
+---------------------
+
+When Sapphire is installed globally, it creates a command line interface that can be used to create skeletons for a number of Sapphire specific features. The two options used here are install and app. The first creates a sapphire installation in the current directory. This will install the default sapphire server.js file, a config directory with default confiuration files and a package.json file with the required npm packages. It also creates a batch or shell script called here that can be used to setup the necessary environment variables to point Sapphire at the configuration files.
+
+The second option, app, creates a basic application. In this case, we are creating the application "test". The application isn't very exciting, but it's a place to start.
+
+For a more indepth look at Sapphire, checkout the the [Sapphire Site](http://sapphire.uber-geek.com/docs).
